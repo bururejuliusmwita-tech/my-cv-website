@@ -28,6 +28,39 @@
     background: white;}
     </style>
 </head>
+   <script>
+function validateForm() {
+  var name = document.getElementById("name").value.trim();
+  var email = document.getElementById("email").value.trim();
+  var subject = document.getElementById("subject").value.trim();
+  var message = document.getElementById("message").value.trim();
+  var error = document.getElementById("errorMsg");
+
+  if (name == "") {
+    error.innerHTML = "Please enter your Name!";
+    document.getElementById("name").focus();
+    return false;
+  }
+  if (email == "" || email.indexOf("@") == -1) {
+    error.innerHTML = "Please enter a valid E-mail address!";
+    document.getElementById("email").focus();
+    return false;
+  }
+  if (subject == "") {
+    error.innerHTML = "Please enter Message Subject!";
+    document.getElementById("subject").focus();
+    return false;
+  }
+  if (message == "") {
+    error.innerHTML = "Please enter your Message!";
+    document.getElementById("message").focus();
+    return false;
+  }
+
+  alert("Thank you " + name + "! Your message has been sent.");
+  return true;
+}
+</script> 
 <body>
     <div class="menu">
         <a href="index.html">1. Home</a><br>
